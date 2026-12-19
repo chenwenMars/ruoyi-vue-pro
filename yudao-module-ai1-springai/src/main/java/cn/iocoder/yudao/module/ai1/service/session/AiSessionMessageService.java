@@ -54,7 +54,7 @@ public interface AiSessionMessageService {
     // ========== 查询 ==========
 
     /**
-     * 获得消息
+     * 查询会话消息
      *
      * @param id 编号
      * @return 消息
@@ -62,7 +62,7 @@ public interface AiSessionMessageService {
     AiSessionMessageDO getSessionMessage(Long id);
 
     /**
-     * 获得会话的消息列表，按编号升序
+     * 查询会话的消息列表，按编号升序
      *
      * @param sessionId 会话编号
      * @return 消息列表
@@ -70,7 +70,7 @@ public interface AiSessionMessageService {
     List<AiSessionMessageDO> getSessionMessageListBySessionId(Long sessionId);
 
     /**
-     * 获得会话消息分页，按编号倒序取最新页，页内按时间正序
+     * 查询会话消息分页，按编号倒序取最新页，页内按时间正序
      *
      * @param pageReqVO 分页查询
      * @return 消息分页
@@ -78,7 +78,7 @@ public interface AiSessionMessageService {
     PageResult<AiSessionMessageDO> getSessionMessagePage(AiSessionMessagePageReqVO pageReqVO);
 
     /**
-     * 获得会话的消息数
+     * 查询会话的消息数
      *
      * @param sessionIds 会话编号集合
      * @return 会话编号 => 消息数
@@ -106,7 +106,7 @@ public interface AiSessionMessageService {
     List<AiSessionMessageDO> getSessionMessageListBySessionIdAndIdLessThan(Long sessionId, Long id, Integer limit);
 
     /**
-     * 获得会话中生成中的助手消息编号列表
+     * 查询会话中生成中的助手消息编号列表
      *
      * @param sessionId 会话编号
      * @return 消息编号列表
@@ -131,7 +131,7 @@ public interface AiSessionMessageService {
     // ========== 内部：长期记忆归档使用 ==========
 
     /**
-     * 获得多个会话中，编号大于 id 的第一条指定状态的消息
+     * 查询多个会话中，编号大于 id 的第一条指定状态的消息
      *
      * @param sessionIds 会话编号集合
      * @param status     状态
@@ -141,7 +141,7 @@ public interface AiSessionMessageService {
     AiSessionMessageDO getFirstSessionMessageBySessionIdsAndStatusAndIdGt(Collection<Long> sessionIds, Integer status, Long id);
 
     /**
-     * 获得多个会话中，编号在 (minId, maxId) 之间的指定状态消息，按编号升序
+     * 查询多个会话中，编号在 (minId, maxId) 之间的指定状态消息，按编号升序
      *
      * @param sessionIds 会话编号集合
      * @param status     状态
@@ -154,7 +154,7 @@ public interface AiSessionMessageService {
                                                                                     Long minId, Long maxId, Integer limit);
 
     /**
-     * 获得多个会话中指定状态的最大消息编号
+     * 查询多个会话中指定状态的最大消息编号
      *
      * @param sessionIds 会话编号集合
      * @param status     消息状态

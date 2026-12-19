@@ -4,12 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import javax.validation.constraints.NotNull;
 import lombok.Data;
 
-/**
- * AI 音乐合并为完整歌曲 Request VO
- *
- * @author 芋道源码
- */
-@Schema(description = "管理后台 - AI 音乐合并为完整歌曲 Request VO")
+@Schema(description = "管理后台 - AI 音乐拼接 Request VO")
 @Data
 public class AiMusicConcatReqVO {
 

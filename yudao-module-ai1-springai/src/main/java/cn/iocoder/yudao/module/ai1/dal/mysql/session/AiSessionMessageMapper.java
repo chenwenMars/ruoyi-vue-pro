@@ -1,16 +1,20 @@
 package cn.iocoder.yudao.module.ai1.dal.mysql.session;
 
+import cn.hutool.core.map.MapUtil;
 import cn.iocoder.yudao.framework.common.pojo.PageResult;
 import cn.iocoder.yudao.framework.mybatis.core.mapper.BaseMapperX;
 import cn.iocoder.yudao.framework.mybatis.core.query.LambdaQueryWrapperX;
+import cn.iocoder.yudao.framework.mybatis.core.query.QueryWrapperX;
 import cn.iocoder.yudao.module.ai1.controller.admin.session.vo.message.AiSessionMessagePageReqVO;
 import cn.iocoder.yudao.module.ai1.dal.dataobject.session.AiSessionMessageDO;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertList;
+import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertMap;
 
 /**
  * AI 会话消息 Mapper
@@ -19,6 +23,11 @@ import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.
  */
 @Mapper
 public interface AiSessionMessageMapper extends BaseMapperX<AiSessionMessageDO> {
+
+    /**
+     * 会话消息数的统计列：会话编号、消息条数
+     */
+    String SESSION_MESSAGE_COUNT_COLUMNS = "session_id, COUNT(*) AS message_count";
 
     default PageResult<AiSessionMessageDO> selectPage(AiSessionMessagePageReqVO reqVO) {
         return selectPage(reqVO, new LambdaQueryWrapperX<AiSessionMessageDO>()
@@ -83,6 +92,22 @@ public interface AiSessionMessageMapper extends BaseMapperX<AiSessionMessageDO> 
 
     default Long selectCountBySessionId(Long sessionId) {
         return selectCount(AiSessionMessageDO::getSessionId, sessionId);
+    }
+
+    /**
+     * 按会话分组统计消息数；没有消息的会话不在结果中
+     *
+     * @param sessionIds 会话编号集合，不能为空
+     * @return 会话编号 => 消息数
+     */
+    default Map<Long, Long> selectCountMapBySessionIds(Collection<Long> sessionIds) {
+        QueryWrapperX<AiSessionMessageDO> queryWrapper = new QueryWrapperX<>();
+        queryWrapper.select(SESSION_MESSAGE_COUNT_COLUMNS);
+        queryWrapper.in("session_id", sessionIds);
+        queryWrapper.groupBy("session_id");
+        // 计数的返回类型随数据库而异（如 Long、BigDecimal），统一按 Long 读取
+        return convertMap(selectMaps(queryWrapper), row -> MapUtil.getLong(row, "session_id"),
+                row -> MapUtil.getLong(row, "message_count"));
     }
 
     /**

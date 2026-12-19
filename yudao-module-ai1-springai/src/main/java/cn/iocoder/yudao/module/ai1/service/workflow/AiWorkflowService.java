@@ -37,7 +37,7 @@ public interface AiWorkflowService {
     void deleteWorkflow(Long id);
 
     /**
-     * 获得 AI 工作流
+     * 查询 AI 工作流
      *
      * @param id 编号
      * @return AI 工作流

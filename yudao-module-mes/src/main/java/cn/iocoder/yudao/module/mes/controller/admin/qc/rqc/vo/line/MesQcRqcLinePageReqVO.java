@@ -6,7 +6,7 @@ import lombok.Data;
 
 import javax.validation.constraints.NotNull;
 
-@Schema(description = "管理后台 - MES 退货检验行分页 Request VO")
+@Schema(description = "管理后台 - MES 退货检验单行分页 Request VO")
 @Data
 public class MesQcRqcLinePageReqVO extends PageParam {
 

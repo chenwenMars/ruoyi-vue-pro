@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import javax.annotation.Resource;
 import javax.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
@@ -47,14 +48,14 @@ public class AiAsrController {
     }
 
     @GetMapping("/my-page")
-    @Operation(summary = "获得【我的】识别记录分页")
-    public CommonResult<PageResult<AiAsrRespVO>> getAsrMyPage(@Valid PageParam pageReqVO) {
+    @Operation(summary = "查询【我的】识别记录分页")
+    public CommonResult<PageResult<AiAsrRespVO>> getAsrMyPage(@Validated PageParam pageReqVO) {
         PageResult<AiAsrDO> pageResult = asrService.getAsrMyPage(getLoginUserId(), pageReqVO);
         return success(BeanUtils.toBean(pageResult, AiAsrRespVO.class));
     }
 
     @GetMapping("/get-my")
-    @Operation(summary = "获得【我的】识别记录")
+    @Operation(summary = "查询【我的】识别记录")
     @Parameter(name = "id", required = true, description = "编号", example = "1024")
     public CommonResult<AiAsrRespVO> getAsrMy(@RequestParam("id") Long id) {
         AiAsrDO asr = asrService.getAsrMy(id, getLoginUserId());
@@ -72,7 +73,7 @@ public class AiAsrController {
     // ================ 语音识别管理 ================
 
     @GetMapping("/page")
-    @Operation(summary = "获得识别记录分页")
+    @Operation(summary = "查询识别记录分页")
     @PreAuthorize("@ss.hasPermission('ai1:asr:query')")
     public CommonResult<PageResult<AiAsrRespVO>> getAsrPage(@Valid AiAsrPageReqVO pageReqVO) {
         PageResult<AiAsrDO> pageResult = asrService.getAsrPage(pageReqVO);
@@ -80,7 +81,7 @@ public class AiAsrController {
     }
 
     @GetMapping("/get")
-    @Operation(summary = "获得识别记录")
+    @Operation(summary = "查询识别记录")
     @Parameter(name = "id", description = "编号", required = true, example = "1024")
     @PreAuthorize("@ss.hasPermission('ai1:asr:query')")
     public CommonResult<AiAsrRespVO> getAsr(@RequestParam("id") Long id) {

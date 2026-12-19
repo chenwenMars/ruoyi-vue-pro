@@ -15,14 +15,14 @@ import java.util.Map;
 import static cn.iocoder.yudao.framework.common.util.collection.CollectionUtils.convertMap;
 
 /**
- * AI API 密钥 Service 接口
+ * AI 模型供应商 Service 接口
  *
  * @author 芋道源码
  */
 public interface AiModelProviderService {
 
     /**
-     * 创建 API 密钥
+     * 新增模型供应商
      *
      * @param createReqVO 创建信息
      * @return 编号
@@ -30,52 +30,52 @@ public interface AiModelProviderService {
     Long createModelProvider(@Valid AiModelProviderSaveReqVO createReqVO);
 
     /**
-     * 更新 API 密钥
+     * 更新模型供应商
      *
      * @param updateReqVO 更新信息
      */
     void updateModelProvider(@Valid AiModelProviderSaveReqVO updateReqVO);
 
     /**
-     * 删除 API 密钥
+     * 删除模型供应商
      *
      * @param id 编号
      */
     void deleteModelProvider(Long id);
 
     /**
-     * 获得 API 密钥
+     * 查询模型供应商
      *
      * @param id 编号
-     * @return API 密钥
+     * @return 模型供应商
      */
     AiModelProviderDO getModelProvider(Long id);
 
     /**
-     * 校验 API 密钥
+     * 校验模型供应商存在且未禁用
      *
-     * @param id 比那好
-     * @return API 密钥
+     * @param id 编号
+     * @return 模型供应商
      */
     AiModelProviderDO validateModelProvider(Long id);
 
     /**
-     * 获得 API 密钥分页
+     * 查询模型供应商分页
      *
      * @param pageReqVO 分页查询
-     * @return API 密钥分页
+     * @return 模型供应商分页
      */
     PageResult<AiModelProviderDO> getModelProviderPage(AiModelProviderPageReqVO pageReqVO);
 
     /**
-     * 获得 API 密钥列表
+     * 查询全部模型供应商列表
      *
-     * @return API 密钥列表
+     * @return 模型供应商列表
      */
     List<AiModelProviderDO> getModelProviderList();
 
     /**
-     * 获得模型供应商列表
+     * 按编号查询模型供应商列表
      *
      * @param ids 编号集合
      * @return 模型供应商列表
@@ -83,7 +83,7 @@ public interface AiModelProviderService {
     List<AiModelProviderDO> getModelProviderList(Collection<Long> ids);
 
     /**
-     * 获得模型供应商 Map
+     * 查询指定编号的模型供应商 Map
      *
      * @param ids 编号集合
      * @return 模型供应商 Map
@@ -93,11 +93,11 @@ public interface AiModelProviderService {
     }
 
     /**
-     * 获得默认的 API 密钥
+     * 查询指定平台、状态的默认模型供应商，不存在时抛出业务异常
      *
      * @param platform 平台
      * @param status 状态
-     * @return API 密钥
+     * @return 模型供应商
      */
     AiModelProviderDO getRequiredDefaultModelProvider(String platform, Integer status);
 
@@ -120,6 +120,14 @@ public interface AiModelProviderService {
      * @return 模型标识列表
      */
     List<String> getRemoteModelList(Long id);
+
+    /**
+     * 查询供应商下已导入的模型标识列表，含已停用的，用于导入弹窗标记已导入
+     *
+     * @param id 编号
+     * @return 模型标识列表
+     */
+    List<String> getImportedModelList(Long id);
 
     /**
      * 导入远程模型为对话模型；已存在的模型标识跳过

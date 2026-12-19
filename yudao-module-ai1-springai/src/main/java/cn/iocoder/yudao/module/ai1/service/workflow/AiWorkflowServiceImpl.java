@@ -13,7 +13,6 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONObject;
 import dev.tinyflow.core.Tinyflow;
 import javax.annotation.Resource;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
@@ -29,7 +28,6 @@ import static cn.iocoder.yudao.module.ai1.enums.ErrorCodeConstants.WORKFLOW_NOT_
  * @author lesan
  */
 @Service
-@Slf4j
 public class AiWorkflowServiceImpl implements AiWorkflowService {
 
     @Resource
